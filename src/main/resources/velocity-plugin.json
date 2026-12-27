@@ -1,0 +1,10 @@
+{
+  "id": "ivproxybans",
+  "name": "IV-ProxyBans",
+  "version": "1.0.0",
+  "description": "Глобальные баны игроков и IP-адресов на всём прокси",
+  "authors": [
+    "InkVortexOff"
+  ],
+  "main": "ru.inkvortex.proxybans.IVProxyBansPlugin"
+}

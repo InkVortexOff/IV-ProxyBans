@@ -1,0 +1,10 @@
+target/
+logs/
+*.log
+*.log.gz
+.idea/
+*.iml
+.vscode/
+run/
+plugins/
+bans.json

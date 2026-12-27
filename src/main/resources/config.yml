@@ -1,0 +1,215 @@
+# IV-ProxyBans — глобальные баны игроков и IP-адресов на всём прокси.
+# Автор: InkVortexOff.
+# Формат сообщений — MiniMessage.
+# Доступны плейсхолдеры <player>, <reason>, <ip>, <banned_by>, <by>, <duration>, <until>, <error>, <type>, <count>.
+# Срок для /proxytempban и /proxytempbanip: 30s, 10m, 2h, 7d, 1w, 1d12h (максимум 10 лет).
+
+settings:
+  # Файл хранения банов и истории внутри папки плагина. Новый путь применяется после перезагрузки прокси.
+  storage-file: "bans.json"
+  # Причина, если она не указана при бане.
+  default-reason: "Причина не указана"
+  # Максимальная длина причины (1–1000).
+  max-reason-length: 200
+  # Сколько последних записей истории показывать в /proxybanhistory.
+  history-limit: 10
+  # Сколько записей показывать на одной странице меню /proxybanmenu.
+  menu-page-size: 8
+  # Имя администратора для банов из консоли.
+  console-name: "CONSOLE"
+  # Открывать /proxybanmenu игрокам как сундук (нужен компаньон IV-ProxyBans-Paper на Paper-сервере).
+  # Если компаньон не установлен или выключен — остаётся кликабельное меню в чате.
+  chest-menu: true
+
+messages:
+  prefix: "<aqua>IV-ProxyBans</aqua> <dark_gray>»</dark_gray> "
+  no-permission: "<red>Недостаточно прав.</red>"
+  proxyban-usage: "<red>Использование: /proxyban [ник] [причина]</red>"
+  proxytempban-usage: "<red>Использование: /proxytempban [ник] [срок] [причина]</red>"
+  proxyunban-usage: "<red>Использование: /proxyunban [ник]</red>"
+  proxybanip-usage: "<red>Использование: /proxybanip [IP] [причина]</red>"
+  proxytempbanip-usage: "<red>Использование: /proxytempbanip [IP] [срок] [причина]</red>"
+  proxyunbanip-usage: "<red>Использование: /proxyunbanip [IP]</red>"
+  invalid-player: "<red>Некорректный ник: <white><player></white></red>"
+  invalid-address: "<red>Некорректный IP-адрес: <white><ip></white></red>"
+  invalid-duration: "<red>Некорректный срок: <white><duration></white>.</red> <gray>Пример: 30m, 2h, 7d, 1d12h.</gray>"
+  player-already-banned: "<red>Игрок <white><player></white> уже забанен.</red> <gray>Причина: <white><reason></white></gray>"
+  player-banned: "<green>Игрок <white><player></white> забанен на всём прокси.</green> <gray>Причина: <white><reason></white></gray>"
+  player-temp-banned: "<green>Игрок <white><player></white> забанен на всём прокси до <white><until></white>.</green> <gray>Срок: <white><duration></white>, причина: <white><reason></white></gray>"
+  player-not-banned: "<red>Игрок <white><player></white> не найден в списке банов.</red>"
+  player-unbanned: "<green>Игрок <white><player></white> разбанен.</green>"
+  player-immune: "<red>Игрок <white><player></white> имеет иммунитет и не может быть забанен.</red>"
+  address-already-banned: "<red>IP-адрес <white><ip></white> уже забанен.</red> <gray>Причина: <white><reason></white></gray>"
+  address-banned: "<green>IP-адрес <white><ip></white> забанен на всём прокси.</green> <gray>Причина: <white><reason></white></gray>"
+  address-temp-banned: "<green>IP-адрес <white><ip></white> забанен на всём прокси до <white><until></white>.</green> <gray>Срок: <white><duration></white>, причина: <white><reason></white></gray>"
+  address-not-banned: "<red>IP-адрес <white><ip></white> не найден в списке банов.</red>"
+  address-unbanned: "<green>IP-адрес <white><ip></white> разбанен.</green>"
+  storage-error: "<red>Не удалось сохранить изменения. Подробности в консоли.</red>"
+  reload-success: "<green>Конфигурация IV-ProxyBans перезагружена.</green>"
+  reload-failed: "<red>Не удалось перезагрузить конфигурацию: <white><error></white></red>"
+  info-usage: "<red>Использование: /proxybaninfo [ник|IP]</red>"
+  info-header: "<dark_aqua>━━━ Карточка бана ━━━</dark_aqua>"
+  info-target: "<gray>Цель:</gray> <white><target></white> <dark_gray>(<type>)</dark_gray>"
+  info-uuid: "<gray>UUID:</gray> <white><uuid></white>"
+  info-reason: "<gray>Причина:</gray> <white><reason></white>"
+  info-banned-by: "<gray>Забанил:</gray> <white><banned_by></white>"
+  info-banned-at: "<gray>Выдан:</gray> <white><banned_at></white>"
+  info-status: "<gray>Статус:</gray> <white><status></white>"
+  info-until: "<gray>Действует до:</gray> <white><until></white>"
+  info-remaining: "<gray>Осталось:</gray> <white><remaining></white>"
+  info-history: "<gray>Записей в истории:</gray> <white><count></white>"
+  info-not-found: "<red>Активный бан для <white><target></white> не найден.</red>"
+  info-invalid-target: "<red>Укажите корректный ник или IP-адрес: <white><target></white></red>"
+  info-type-player: "игрок"
+  info-type-address: "IP-адрес"
+  info-status-permanent: "навсегда"
+  info-status-temporary: "временный"
+  info-until-permanent: "навсегда"
+  info-remaining-permanent: "—"
+  info-no-value: "—"
+  check-usage: "<red>Использование: /proxybancheck [ник|IP]</red>"
+  check-banned: "<red>Забанен (<type>):</red> <white><target></white> <gray>— <reason>, до: <until></gray>"
+  check-not-banned: "<green><target></green> <gray>не забанен.</gray>"
+  history-usage: "<red>Использование: /proxybanhistory [ник|IP]</red>"
+  history-header: "<dark_aqua>━━━ История: <white><target></white> ━━━</dark_aqua>"
+  history-empty: "<gray>История для <white><target></white> пуста.</gray>"
+  history-more: "<gray>Показаны последние <shown> из <total>.</gray>"
+  history-action-ban: "Бан"
+  history-action-tempban: "Временный бан"
+  history-action-unban: "Разбан"
+  history-action-expire: "Истёк"
+  history-entry-ban: "<gray><date></gray> <red><action></red> <white><target></white> <dark_gray>•</dark_gray> <gray><reason></gray> <dark_gray>(<actor>)</dark_gray>"
+  history-entry-tempban: "<gray><date></gray> <gold><action></gold> <white><target></white> <gray>на <white><duration></white></gray> <dark_gray>•</dark_gray> <gray><reason></gray> <dark_gray>(<actor>)</dark_gray>"
+  history-entry-unban: "<gray><date></gray> <green><action></green> <white><target></white> <dark_gray>•</dark_gray> <gray><reason></gray> <dark_gray>(<actor>)</dark_gray>"
+  history-entry-expire: "<gray><date></gray> <yellow><action></yellow> <white><target></white> <dark_gray>•</dark_gray> <gray><reason></gray> <dark_gray>(<actor>)</dark_gray>"
+  menu-usage: "<red>Использование: /proxybanmenu [players|ip|temp|history] [страница]</red>"
+
+kick:
+  player: "<red>Вы забанены на этом прокси.</red>\n<gray>Причина:</gray> <white><reason></white>\n<gray>Забанил:</gray> <white><banned_by></white>"
+  address: "<red>Ваш IP-адрес забанен на этом прокси.</red>\n<gray>Причина:</gray> <white><reason></white>\n<gray>Забанил:</gray> <white><banned_by></white>"
+  player-temporary: "<red>Вы забанены на этом прокси.</red>\n<gray>Причина:</gray> <white><reason></white>\n<gray>Осталось:</gray> <white><duration></white>\n<gray>Разбан:</gray> <white><until></white>\n<gray>Забанил:</gray> <white><banned_by></white>"
+  address-temporary: "<red>Ваш IP-адрес забанен на этом прокси.</red>\n<gray>Причина:</gray> <white><reason></white>\n<gray>Осталось:</gray> <white><duration></white>\n<gray>Разбан:</gray> <white><until></white>\n<gray>Забанил:</gray> <white><banned_by></white>"
+
+broadcast:
+  player-banned: "<yellow>Игрок <white><player></white> забанен на прокси.</yellow> <gray>Причина: <white><reason></white>, забанил: <white><by></white></gray>"
+  player-temp-banned: "<yellow>Игрок <white><player></white> временно забанен на прокси до <white><until></white>.</yellow> <gray>Срок: <white><duration></white>, причина: <white><reason></white>, забанил: <white><by></white></gray>"
+  player-unbanned: "<green>Игрок <white><player></white> разбанен.</green> <gray>Разбанил: <white><by></white></gray>"
+  address-banned: "<yellow>IP-адрес <white><ip></white> забанен на прокси.</yellow> <gray>Причина: <white><reason></white>, забанил: <white><by></white></gray>"
+  address-temp-banned: "<yellow>IP-адрес <white><ip></white> временно забанен на прокси до <white><until></white>.</yellow> <gray>Срок: <white><duration></white>, причина: <white><reason></white>, забанил: <white><by></white></gray>"
+  address-unbanned: "<green>IP-адрес <white><ip></white> разбанен.</green> <gray>Разбанил: <white><by></white></gray>"
+
+menu:
+  title: "<dark_aqua>━━━ IV-ProxyBans — меню ━━━</dark_aqua>"
+  summary: "<gray>Активных банов игроков: <white><players></white>, IP: <white><ips></white>, временных: <white><temp></white>, история: <white><history></white></gray>"
+  section-players: "<aqua>[Игроки: <count>]</aqua>"
+  section-players-hover: "<aqua>Забаненные игроки</aqua>\n<gray>Нажмите, чтобы открыть раздел</gray>"
+  section-ip: "<aqua>[IP-адреса: <count>]</aqua>"
+  section-ip-hover: "<aqua>Забаненные IP-адреса</aqua>\n<gray>Нажмите, чтобы открыть раздел</gray>"
+  section-temp: "<gold>[Временные: <count>]</gold>"
+  section-temp-hover: "<gold>Активные временные баны</gold>\n<gray>Нажмите, чтобы открыть раздел</gray>"
+  section-history: "<gray>[История: <count>]</gray>"
+  section-history-hover: "<gray>Последние баны и разбаны</gray>\n<gray>Нажмите, чтобы открыть раздел</gray>"
+  players-title: "<aqua>Забаненные игроки</aqua> <dark_gray>•</dark_gray> <gray>стр. <page>/<pages></gray>"
+  ip-title: "<aqua>Забаненные IP-адреса</aqua> <dark_gray>•</dark_gray> <gray>стр. <page>/<pages></gray>"
+  temp-title: "<gold>Временные баны</gold> <dark_gray>•</dark_gray> <gray>стр. <page>/<pages></gray>"
+  history-title: "<gray>История наказаний</gray> <dark_gray>•</dark_gray> <gray>стр. <page>/<pages></gray>"
+  empty: "<gray>В этом разделе пока пусто.</gray>"
+  back: "<gray>[← В меню]</gray>"
+  prev: "<gray>[← Назад]</gray>"
+  next: "<gray>[Вперёд →]</gray>"
+  nav-hover: "<gray>Перейти</gray>"
+  head-fallback: "<aqua>●</aqua>"
+  ip-icon: "<aqua>◆</aqua>"
+  online-yes: "да"
+  online-no: "нет"
+  no-value: "—"
+  player-line: "<white><player></white> <dark_gray>•</dark_gray> <gray><reason></gray>"
+  temp-player-line: "<white><player></white> <dark_gray>•</dark_gray> <gray>до <white><until></white></gray> <dark_gray>•</dark_gray> <gray><reason></gray>"
+  address-line: "<white><ip></white> <dark_gray>•</dark_gray> <gray><reason></gray>"
+  temp-address-line: "<white><ip></white> <dark_gray>•</dark_gray> <gray>до <white><until></white></gray> <dark_gray>•</dark_gray> <gray><reason></gray>"
+  history-line: "<gray><date></gray> <white><action></white> <white><target></white> <dark_gray>•</dark_gray> <gray><reason></gray>"
+  player-hover: "<dark_aqua>Информация об игроке</dark_aqua>\n<gray>Ник:</gray> <white><player></white>\n<gray>UUID:</gray> <white><uuid></white>\n<gray>Онлайн:</gray> <white><online></white>\n<gray>Сервер:</gray> <white><server></white>\n<gray>Статус:</gray> <white><status></white>\n<gray>Причина:</gray> <white><reason></white>\n<gray>Забанил:</gray> <white><banned_by></white>\n<gray>Выдан:</gray> <white><banned_at></white>\n<gray>До:</gray> <white><until></white>\n<gray>Осталось:</gray> <white><remaining></white>\n<gray>Банов в истории:</gray> <white><history></white>\n<dark_gray>Нажмите, чтобы открыть карточку</dark_gray>"
+  address-hover: "<dark_aqua>Информация об IP-бане</dark_aqua>\n<gray>IP-адрес:</gray> <white><ip></white>\n<gray>Статус:</gray> <white><status></white>\n<gray>Причина:</gray> <white><reason></white>\n<gray>Забанил:</gray> <white><banned_by></white>\n<gray>Выдан:</gray> <white><banned_at></white>\n<gray>До:</gray> <white><until></white>\n<gray>Осталось:</gray> <white><remaining></white>\n<gray>Банов в истории:</gray> <white><history></white>\n<dark_gray>Нажмите, чтобы открыть карточку</dark_gray>"
+  history-hover: "<dark_aqua>Запись истории</dark_aqua>\n<gray>Цель:</gray> <white><target></white>\n<gray>Действие:</gray> <white><action></white>\n<gray>Дата:</gray> <white><date></white>\n<gray>Причина:</gray> <white><reason></white>\n<gray>Модератор:</gray> <white><actor></white>\n<gray>Срок:</gray> <white><duration></white>\n<dark_gray>Нажмите, чтобы открыть историю</dark_gray>"
+
+chest:
+  title-main: "<dark_aqua>IV-ProxyBans — меню</dark_aqua>"
+  title-players: "<aqua>Игроки • стр. <page>/<pages></aqua>"
+  title-ip: "<aqua>IP-адреса • стр. <page>/<pages></aqua>"
+  title-temp: "<gold>Временные баны • стр. <page>/<pages></gold>"
+  title-history: "<gray>История • стр. <page>/<pages></gray>"
+  title-info: "<dark_aqua>Карточка бана</dark_aqua>"
+  title-target-history: "<gray>История: <white><target></white> • <page>/<pages></gray>"
+  title-confirm: "<gold>Подтверждение разбана</gold>"
+  title-result: "<dark_aqua>Результат</dark_aqua>"
+  main-players: "<aqua>Забаненные игроки</aqua> <gray>(<count>)</gray>"
+  main-players-lore: "<gray>Всего игроков в бане: <white><count></white></gray>\n<gray>Нажмите, чтобы открыть список</gray>"
+  main-ip: "<aqua>Забаненные IP-адреса</aqua> <gray>(<count>)</gray>"
+  main-ip-lore: "<gray>Всего IP в бане: <white><count></white></gray>\n<gray>Нажмите, чтобы открыть список</gray>"
+  main-temp: "<gold>Временные баны</gold> <gray>(<count>)</gray>"
+  main-temp-lore: "<gray>Активных временных банов: <white><count></white></gray>\n<gray>Нажмите, чтобы открыть список</gray>"
+  main-history: "<gray>История наказаний</gray> <gray>(<count>)</gray>"
+  main-history-lore: "<gray>Записей в истории: <white><count></white></gray>\n<gray>Нажмите, чтобы открыть список</gray>"
+  button-refresh: "<green>Обновить</green>"
+  button-refresh-lore: "<gray>Обновить данные меню</gray>"
+  button-close: "<red>Закрыть</red>"
+  button-prev: "<yellow>« Назад</yellow>"
+  button-next: "<yellow>Вперёд »</yellow>"
+  button-back: "<gray>В меню</gray>"
+  button-unban: "<red>Разбанить</red>"
+  button-unban-lore: "<gray>Снять бан с <white><target></white></gray>"
+  button-history: "<aqua>История</aqua>"
+  button-history-lore: "<gray>Показать историю наказаний</gray>"
+  button-confirm: "<green>Подтвердить разбан</green>"
+  button-cancel: "<gray>Отмена</gray>"
+  page-indicator: "<white>Страница <page>/<pages></white>"
+  page-indicator-lore: "<gray>Всего записей: <total></gray>"
+  empty: "<gray>Записей нет</gray>"
+  item-player-name: "<white><player></white>"
+  item-address-name: "<white><ip></white>"
+  profile-names: "<gray>Никнеймы:</gray> <white><names></white>"
+  profile-addresses: "<gray>IP-адреса:</gray> <white><addresses></white>"
+  profile-first-seen: "<gray>Первый вход:</gray> <white><date></white>"
+  profile-last-seen: "<gray>Последний вход:</gray> <white><date></white>"
+  confirm-player-lore: "<gray>Игрок <white><target></white> будет разбанен на всём прокси.</gray>\n<gray>Нажмите «Подтвердить» для выполнения.</gray>"
+  confirm-address-lore: "<gray>IP-адрес <white><target></white> будет разбанен на всём прокси.</gray>\n<gray>Нажмите «Подтвердить» для выполнения.</gray>"
+  result-success: "<green>Готово</green>"
+  result-error: "<red>Ошибка</red>"
+  result-lore: "<gray><text></gray>"
+  target-not-found: "<red><text></red>"
+
+# Удалённое управление через Telegram/Discord-ботов.
+# Внимание: Telegram и Discord могут быть недоступны из Российской Федерации —
+# в этом случае бот не подключится, а в консоли появится предупреждение.
+# Изменения применяются командой /proxybanreload (боты перезапускаются).
+integrations:
+  remote:
+    # Секрет для 2FA (TOTP: 6 цифр, шаг 30 секунд, base32). Если пусто — опасные действия подтверждаются кнопкой.
+    # Пример получения секрета: любое приложение-аутентификатор (Google Authenticator, Aegis и т.п.).
+    totp-secret: ""
+    # Сколько записей показывать на одной странице панелей ботов (1–4).
+    page-size: 4
+  telegram:
+    enabled: false
+    # Токен бота от @BotFather. Бот работает через long polling (вебхук не требуется).
+    bot-token: ""
+    # Числовые ID чатов/каналов, куда отправлять уведомления о банах и стартовую панель.
+    # Пример: chat-ids: ["123456789", "-1001234567890"]
+    chat-ids: []
+    # Числовые ID пользователей Telegram, которым разрешено управление (команды и кнопки).
+    # Если список пуст, доступ есть только у владельцев личных чатов из chat-ids.
+    allowed-user-ids: []
+  discord:
+    enabled: false
+    # Токен бота из Discord Developer Portal (Bot -> Token). Нужен для слеш-команд и кнопок.
+    bot-token: ""
+    # URL входящего вебхука канала Discord для уведомлений о банах (без кнопок).
+    # Если указан, уведомления отправляются в вебхук. Формат: https://discord.com/api/webhooks/ID/TOKEN
+    webhook-url: ""
+    # ID текстовых каналов (строки), куда бот пришлёт панель с кнопками и уведомления (если вебхук не задан).
+    # Пример: channel-ids: ["123456789012345678"]
+    channel-ids: []
+    # ID пользователей Discord (строки), которым разрешено управление ботом.
+    allowed-user-ids: []
+    # ID ролей Discord (строки), участники которых могут управлять ботом.
+    allowed-role-ids: []
